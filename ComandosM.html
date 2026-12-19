@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="img/eyeghoul.png" type="image/x-icon">
+    <title>Música — Yonebayashi</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+
+<body>
+    <div class="page-bg">
+        <img src="img/Saiko2.webp" alt="" class="bg-char char-full">
+    </div>
+
+    <header class="header">
+        <a href="Yonebayashi.html" class="logo">Yonebayashi<span>.</span></a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+            <i class='bx bx-menu'></i>
+        </button>
+
+        <nav class="navbar" id="navbar">
+            <a href="Yonebayashi.html">Home</a>
+            <a href="ComandosM.html" class="active">Música</a>
+            <a href="ComandosE.html">Economía</a>
+        </nav>
+    </header>
+
+    <main class="commands-page">
+        <div class="page-header">
+            <div class="kicker">Módulo de Audio</div>
+            <h1>Comandos de <span>Música</span></h1>
+            <p>Reproduce tus canciones favoritas desde YouTube, Spotify o SoundCloud sin salir del canal de voz.</p>
+        </div>
+
+        <div class="commands-list">
+            <div class="cmd-row">
+                <div class="cmd-name">
+                    <span class="cmd-code">!play &lt;link o nombre&gt;</span>
+                </div>
+                <p class="cmd-desc">Reproduce canciones directamente desde YouTube, Spotify o SoundCloud.</p>
+            </div>
+
+            <div class="cmd-row">
+                <div class="cmd-name">
+                    <span class="cmd-code">!queue</span>
+                </div>
+                <p class="cmd-desc">Muestra la lista de canciones que están actualmente en cola.</p>
+            </div>
+
+            <div class="cmd-row">
+                <div class="cmd-name">
+                    <span class="cmd-code">!skip</span>
+                </div>
+                <p class="cmd-desc">Salta inmediatamente a la siguiente canción de la lista.</p>
+            </div>
+
+            <div class="cmd-row">
+                <div class="cmd-name">
+                    <span class="cmd-code">!stop</span>
+                </div>
+                <p class="cmd-desc">Detiene la reproducción actual y limpia la cola de música.</p>
+            </div>
+        </div>
+
+        <p class="cmd-note">
+            <strong>Reproducción automática:</strong> cuando las canciones en lista terminen, Yonebayashi reproducirá automáticamente una recomendación basada en lo que estuviste escuchando.
+        </p>
+
+        <div class="btn-box">
+            <a href="ComandosE.html" class="btn btn-primary">
+                <i class='bx bx-coin-stack'></i> Ver Economía
+            </a>
+            <a href="Yonebayashi.html" class="btn btn-outline">
+                <i class='bx bx-home-alt'></i> Volver al Inicio
+            </a>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <a href="Yonebayashi.html" class="footer-logo">Yonebayashi<span>.</span></a>
+    </footer>
+
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const navbar = document.getElementById('navbar');
+        menuToggle.addEventListener('click', () => {
+            navbar.classList.toggle('open');
+        });
+    </script>
+</body>
+
+</html>

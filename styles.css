@@ -1,0 +1,493 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Poppins:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg-dark: #021424;
+    --accent: #00abf0;
+    --accent-glow: rgba(0, 171, 240, 0.35);
+    --text-main: #ededed;
+    --text-muted: #9eb3c4;
+    --border: rgba(255, 255, 255, 0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    color: var(--text-main);
+    background-color: var(--bg-dark);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+/* --- FONDO CON PERSONAJE + DEGRADADO PROPIO --- */
+.page-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background-color: var(--bg-dark);
+    overflow: hidden;
+}
+
+/* Imagen posicionada a la derecha */
+.bg-char {
+    position: absolute;
+    right: 4%;
+    bottom: 0;
+    height: 92vh;
+    width: auto;
+    max-width: none;
+    object-fit: contain;
+    opacity: 0.42;
+    pointer-events: none;
+    user-select: none;
+    filter: drop-shadow(0 0 40px rgba(0, 0, 0, 0.6));
+}
+
+/* Ajuste específico para la imagen de cuerpo completo */
+.bg-char.char-full {
+    height: 95vh;
+    right: 6%;
+    opacity: 0.34;
+}
+
+/* Capa de degradado para fundir el personaje con #021424 */
+.page-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(90deg, rgba(2, 20, 36, 0.96) 0%, rgba(2, 20, 36, 0.82) 38%, rgba(2, 20, 36, 0.25) 75%, rgba(2, 20, 36, 0.15) 100%),
+        linear-gradient(0deg, rgba(2, 20, 36, 0.9) 0%, rgba(2, 20, 36, 0) 22%);
+}
+
+/* --- HEADER / NAVBAR --- */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    background: rgba(2, 20, 36, 0.72);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-main);
+    text-decoration: none;
+    letter-spacing: -0.5px;
+    display: inline-flex;
+    align-items: center;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.navbar a {
+    font-size: 15px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 500;
+    position: relative;
+    transition: color 0.25s ease;
+}
+
+.navbar a:hover,
+.navbar a.active {
+    color: var(--accent);
+}
+
+.navbar a.active::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 100%;
+    height: 2px;
+    background: var(--accent);
+    border-radius: 2px;
+    box-shadow: 0 0 8px var(--accent-glow);
+}
+
+.menu-toggle {
+    display: none;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    font-size: 26px;
+    border-radius: 8px;
+    padding: 4px 8px;
+    cursor: pointer;
+    line-height: 1;
+}
+
+/* --- ETIQUETA LIMPIA (SIN CONTENEDOR NI PUNTITO) --- */
+.kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+}
+
+.kicker::before {
+    content: '';
+    width: 3px;
+    height: 14px;
+    background: var(--accent);
+    border-radius: 2px;
+}
+
+.kicker span {
+    color: var(--accent);
+}
+
+/* --- SECCIÓN PRINCIPAL (HERO) --- */
+.home {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding: 120px 8% 60px;
+}
+
+.home-content {
+    max-width: 650px;
+    animation: fadeUp 0.65s ease forwards;
+}
+
+.home-content h1 {
+    font-size: clamp(2.3rem, 5vw, 3.6rem);
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+}
+
+.home-content h1 span {
+    color: var(--accent);
+}
+
+.home-content h3 {
+    font-size: clamp(1.2rem, 2.6vw, 1.6rem);
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+}
+
+.home-content h3 strong {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.home-content p {
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--text-muted);
+    margin-bottom: 32px;
+}
+
+/* --- BOTONES --- */
+.btn-box {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 26px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.25s ease;
+    border: 2px solid var(--accent);
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: var(--bg-dark);
+    box-shadow: 0 6px 20px rgba(0, 171, 240, 0.22);
+}
+
+.btn-primary:hover {
+    background: transparent;
+    color: var(--accent);
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--accent);
+}
+
+.btn-outline:hover {
+    background: var(--accent);
+    color: var(--bg-dark);
+    transform: translateY(-2px);
+}
+
+/* --- PÁGINAS DE COMANDOS (DISEÑO EN FILAS LIMPIAS) --- */
+.commands-page {
+    flex: 1;
+    padding: 120px 8% 70px;
+    max-width: 920px;
+    width: 100%;
+    animation: fadeUp 0.65s ease forwards;
+}
+
+.page-header {
+    margin-bottom: 30px;
+}
+
+.page-header h1 {
+    font-size: clamp(1.9rem, 4vw, 2.75rem);
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.page-header h1 span {
+    color: var(--accent);
+}
+
+.page-header p {
+    color: var(--text-muted);
+    font-size: 15.5px;
+    max-width: 600px;
+    line-height: 1.6;
+}
+
+.commands-list {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--border);
+    margin-bottom: 28px;
+}
+
+.cmd-row {
+    display: grid;
+    grid-template-columns: minmax(210px, 260px) 1fr;
+    gap: 12px 24px;
+    align-items: baseline;
+    padding: 16px 14px;
+    border-bottom: 1px solid var(--border);
+    border-left: 2px solid transparent;
+    transition: background 0.2s ease, border-left-color 0.2s ease, padding-left 0.2s ease;
+}
+
+.cmd-row:hover {
+    background: rgba(0, 171, 240, 0.05);
+    border-left-color: var(--accent);
+    padding-left: 20px;
+}
+
+.cmd-name {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.cmd-code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--accent);
+}
+
+.cmd-cooldown {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+}
+
+.cmd-desc {
+    font-size: 14.5px;
+    color: var(--text-muted);
+    line-height: 1.55;
+}
+
+.cmd-note {
+    border-left: 2px solid var(--accent);
+    padding: 6px 0 6px 16px;
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 32px;
+}
+
+.cmd-note strong {
+    color: var(--text-main);
+    font-weight: 600;
+}
+
+/* --- FOOTER MINIMALISTA --- */
+.footer {
+    padding: 20px 8%;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.footer-logo {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-decoration: none;
+    letter-spacing: -0.3px;
+    transition: color 0.2s ease;
+}
+
+.footer-logo span {
+    color: var(--accent);
+}
+
+.footer-logo:hover {
+    color: var(--text-main);
+}
+
+/* --- ANIMACIÓN --- */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 768px) {
+    .header {
+        padding: 16px 6%;
+    }
+
+    .bg-char {
+        left: 50%;
+        right: auto;
+        bottom: 0;
+        transform: translateX(-50%);
+        height: 62vh;
+        width: auto;
+        opacity: 0.42;
+        -webkit-mask-image: linear-gradient(180deg, transparent 0%, black 28%, black 85%, transparent 100%);
+        mask-image: linear-gradient(180deg, transparent 0%, black 28%, black 85%, transparent 100%);
+    }
+
+    .bg-char.char-full {
+        left: 50%;
+        right: auto;
+        bottom: 0;
+        transform: translateX(-50%);
+        height: 70vh;
+        opacity: 0.32;
+        -webkit-mask-image: linear-gradient(180deg, transparent 0%, black 25%, black 85%, transparent 100%);
+        mask-image: linear-gradient(180deg, transparent 0%, black 25%, black 85%, transparent 100%);
+    }
+
+    .page-bg::after {
+        background: linear-gradient(
+            180deg,
+            rgba(2, 20, 36, 0.96) 0%,
+            rgba(2, 20, 36, 0.72) 45%,
+            rgba(2, 20, 36, 0.45) 100%
+        );
+    }
+
+    .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .navbar {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        background: rgba(2, 20, 36, 0.96);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--border);
+        padding: 0 6%;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease, padding 0.3s ease;
+    }
+
+    .navbar.open {
+        max-height: 260px;
+        padding: 12px 6% 20px;
+    }
+
+    .navbar a {
+        width: 100%;
+        padding: 12px 0;
+        font-size: 16px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .navbar a:last-child {
+        border-bottom: none;
+    }
+
+    .navbar a.active::after {
+        display: none;
+    }
+
+    .home,
+    .commands-page {
+        padding: 108px 6% 50px;
+    }
+
+    .cmd-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+        padding: 14px 10px;
+    }
+
+    .cmd-row:hover {
+        padding-left: 14px;
+    }
+
+    .btn-box .btn {
+        flex: 1 1 140px;
+    }
+}

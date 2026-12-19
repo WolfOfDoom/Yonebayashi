@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="img/eyeghoul.png" type="image/x-icon">
+    <title>Economía — Yonebayashi</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+
+<body>
+    <div class="page-bg">
+        <img src="img/Saiko2.webp" alt="" class="bg-char char-full">
+    </div>
+
+    <header class="header">
+        <a href="Yonebayashi.html" class="logo">Yonebayashi<span>.</span></a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+            <i class='bx bx-menu'></i>
+        </button>
+
+        <nav class="navbar" id="navbar">
+            <a href="Yonebayashi.html">Home</a>
+            <a href="ComandosM.html">Música</a>
+            <a href="ComandosE.html" class="active">Economía</a>
+        </nav>
+    </header>
+
+    <main class="commands-page">
+        <div class="page-header">
+            <div class="kicker">Sistema de Pejecoins</div>
+            <h1>Comandos de <span>Economía</span></h1>
+            <p>Consigue pejecoins, guarda tus ahorros en el banco y compite por el primer lugar del servidor.</p>
+        </div>
+
+        <div class="commands-list">
+            <div class="cmd-row">
+                <div class="cmd-name">
+                    <span class="cmd-code">!daily</span>
+                    <span class="cmd-cooldown">// 24h</span>
+                </div>
+                <p class="cmd-desc">Reclama tu recompensa diaria de pejecoins.</p>
+            </div>
+
+            <div class="cmd-row">
+                <div class="cmd-name">
+                    <span class="cmd-code">!work</span>
+                    <span class="cmd-cooldown">// 3h</span>
+                </div>
+                <p class="cmd-desc">Sirve para trabajar y conseguir monedas extra.</p>
+            </div>
+
+            <div class="cmd-row">
+                <div class="cmd-name">
+                    <span class="cmd-code">!balance</span>
+                </div>
+                <p class="cmd-desc">Muestra cuántos pejecoins tienes actualmente.</p>
+            </div>
+
+            <div class="cmd-row">
+                <div class="cmd-name">
+                    <span class="cmd-code">!bet</span>
+                </div>
+                <p class="cmd-desc">Apuesta una cantidad de dinero para intentar multiplicarla.</p>
+            </div>
+
+            <div class="cmd-row">
+                <div class="cmd-name">
+                    <span class="cmd-code">!deposit</span>
+                </div>
+                <p class="cmd-desc">Deposita tus pejecoins para guardarlos en el banco.</p>
+            </div>
+
+            <div class="cmd-row">
+                <div class="cmd-name">
+                    <span class="cmd-code">!withdraw</span>
+                </div>
+                <p class="cmd-desc">Retira dinero de tu cuenta bancaria cuando lo necesites.</p>
+            </div>
+
+            <div class="cmd-row">
+                <div class="cmd-name">
+                    <span class="cmd-code">!leaderboard</span>
+                </div>
+                <p class="cmd-desc">Muestra la tabla de posiciones de economía del servidor.</p>
+            </div>
+        </div>
+
+        <div class="btn-box">
+            <a href="ComandosM.html" class="btn btn-primary">
+                <i class='bx bx-music'></i> Ver Música
+            </a>
+            <a href="Yonebayashi.html" class="btn btn-outline">
+                <i class='bx bx-home-alt'></i> Volver al Inicio
+            </a>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <a href="Yonebayashi.html" class="footer-logo">Yonebayashi<span>.</span></a>
+    </footer>
+
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const navbar = document.getElementById('navbar');
+        menuToggle.addEventListener('click', () => {
+            navbar.classList.toggle('open');
+        });
+    </script>
+</body>
+
+</html>

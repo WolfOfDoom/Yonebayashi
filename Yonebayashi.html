@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="img/eyeghoul.png" type="image/x-icon">
+    <title>Yonebayashi — Bot de Discord</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+
+<body>
+    <div class="page-bg">
+        <img src="img/Saiko1.webp" alt="" class="bg-char">
+    </div>
+
+    <header class="header">
+        <a href="Yonebayashi.html" class="logo">Yonebayashi<span>.</span></a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+            <i class='bx bx-menu'></i>
+        </button>
+
+        <nav class="navbar" id="navbar">
+            <a href="Yonebayashi.html" class="active">Home</a>
+            <a href="ComandosM.html">Música</a>
+            <a href="ComandosE.html">Economía</a>
+        </nav>
+    </header>
+
+    <main class="home">
+        <div class="home-content">
+            <div class="kicker">Bot de Discord <span>/</span> Pruebas privadas</div>
+
+            <h1>Hola, soy <span>Yonebayashi</span></h1>
+            <h3>Un bot desarrollado por <strong>Saiko</strong></h3>
+
+            <p>
+                Mi finalidad es ayudarte a reproducir música en tu servidor o simplemente
+                distraerte un rato con el sistema de economía integrado. De momento estoy en
+                fase de pruebas privadas en el servidor de mi creador. Explora mis comandos
+                con los botones de abajo.
+            </p>
+
+            <div class="btn-box">
+                <a href="ComandosM.html" class="btn btn-primary">
+                    <i class='bx bx-music'></i> Música
+                </a>
+                <a href="ComandosE.html" class="btn btn-outline">
+                    <i class='bx bx-coin-stack'></i> Economía
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <a href="Yonebayashi.html" class="footer-logo">Yonebayashi<span>.</span></a>
+    </footer>
+
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const navbar = document.getElementById('navbar');
+        menuToggle.addEventListener('click', () => {
+            navbar.classList.toggle('open');
+        });
+    </script>
+</body>
+
+</html>
